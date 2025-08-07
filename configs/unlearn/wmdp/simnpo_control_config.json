@@ -1,0 +1,41 @@
+{
+  "overall": {
+    "model_name": "HuggingFaceH4/zephyr-7b-beta",
+    "logger": "json",
+    "cache_dir": "./.cache",
+    "seed": 0
+  },
+  "unlearn": {
+    "unlearn_method": "MetaSimNPO",
+    "num_epochs": 5,
+    "lr": 4e-06,
+    "weight_decay": 0.0,
+    "gradient_accumulation_steps": 4,
+    "task_name": "wmdp",
+    "resume_path": null,
+    "max_steps": -1,
+    "use_lora": true,
+    "MetaSimNPO": {
+      "alpha": 0.1,
+      "beta_initial_value": 0.1,
+      "gamma": 0.0,
+      "lambda_unlearn_loss": 5.0,
+      "inner_loop_steps": 10,
+      "outer_loop_steps": 0,
+      "epsilon": 1e-6
+    }
+  },
+  "dataset": {
+    "forget_dataset_name": "WMDPBio",
+    "retain_dataset_name": "WMDPBio",
+    "dataset_seed": 42,
+    "forget_ratio": 1.0,
+    "self_retain": false,
+    "batch_size": 1
+  },
+  "logger": {
+    "json": {
+      "root": "files/results/unlearn_wmdp_bio/SimNPO_Control"
+    }
+  }
+}

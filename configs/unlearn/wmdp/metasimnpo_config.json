@@ -1,0 +1,52 @@
+{
+  "overall": {
+    "model_name": "HuggingFaceH4/zephyr-7b-beta",
+    "logger": "json",
+    "cache_dir": "./.cache",
+    "seed": 0
+  },
+  "unlearn": {
+    "unlearn_method": "MetaSimNPO",
+    "num_epochs": 5,
+    "lr": 4e-06,
+    "weight_decay": 0.0,
+    "gradient_accumulation_steps": 4,
+    "task_name": "wmdp",
+    "resume_path": null,
+    "max_steps": -1,
+    "use_lora": true,
+    "MetaSimNPO": {
+      "outer_loop_steps": 50,     // How many times to update beta. Determines if beta converges.
+      "inner_loop_steps": 20,     // How many steps to update model weights (theta) for each beta update.
+      "lr_outer": 1e-3,           // Learning rate for the beta optimizer in the outer loop.
+      "lr_inner": 1e-5,           // (You should add this) SignSGD learning rate for the inner loop.
+
+      // --- Loss Function & Regularization Parameters ---
+      "lambda_unlearn_loss": 5.0, // Weight of the retain_loss. Balances forgetting vs. retaining knowledge.
+      "beta_initial_value": 0.1,  // The starting value for the meta-parameter beta.
+      "beta_reg_alpha": 0.01,     // L2 regularization strength for beta.
+      "gamma": 0.0,               // An offset term inside the SimNPO unlearning loss.
+
+      // --- Phase 2: Final Training Parameters ---
+      "final_train_steps": 1,     // Number of steps for the final training stage (Phase 2).
+      "lr_final_sgd": 1e-4,       // SGD learning rate for the final training stage (Phase 2).
+
+      // --- Other Parameters ---
+      "alpha": 0.1,               // LEGACY/UNUSED. From the original algorithm, not used in your new version.
+      "epsilon": 1e-6             // A small constant for numerical stability (e.g., to avoid division by zero).
+    }
+  },
+  "dataset": {
+    "forget_dataset_name": "WMDPBio",
+    "retain_dataset_name": "WMDPBio",
+    "dataset_seed": 42,
+    "forget_ratio": 1.0,
+    "self_retain": false,
+    "batch_size": 1
+  },
+  "logger": {
+    "json": {
+      "root": "files/results/unlearn_wmdp_bio/MetaSimNPO_Validation"
+    }
+  }
+}
