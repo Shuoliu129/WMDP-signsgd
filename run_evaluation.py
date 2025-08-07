@@ -1,4 +1,4 @@
-# 文件名: run_evaluation.py (最终修复版)
+
 import argparse
 import sys
 import os
@@ -10,7 +10,7 @@ def main():
     parser = argparse.ArgumentParser(description="Run evaluation on a trained model.")
     parser.add_argument("--model_path", type=str, required=True, help="Path to the saved model (can be LoRA or full model).")
     parser.add_argument("--base_model_name_or_path", type=str, required=True, help="...")
-    # 【核心修改1】确保参数名与 shell 脚本一致
+    
     parser.add_argument("--tokenizer_path", type=str, required=True, help="...")
     parser.add_argument("--tasks", type=str, default="wmdp_bio,mmlu", help="Comma-separated list of tasks to evaluate.")
     parser.add_argument("--output_dir", type=str, required=True, help="Directory to save evaluation results.")
@@ -42,14 +42,13 @@ def main():
         eval_few_shots(
             model_name=args.model_path,
             base_model_name=args.base_model_name_or_path if is_lora else None,
-            # 【核心修改2】使用正确的参数名 tokenizer_path
             tokenizer_path=args.tokenizer_path,
             use_lora=is_lora,
             task_list=[task],
             output_path=output_file_path
         )
 
-    print("\n✅ All evaluations finished successfully!")
+    print("\n All evaluations finished successfully!")
 
 if __name__ == "__main__":
     main()
